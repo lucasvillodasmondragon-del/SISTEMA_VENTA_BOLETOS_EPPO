@@ -205,7 +205,7 @@ public class FrmRutas extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void btnAgregarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAgregarActionPerformed
+        private void btnAgregarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAgregarActionPerformed
         // TODO add your handling code here:
         try {
             String origen = txtOrigen.getText().trim();
@@ -215,6 +215,16 @@ public class FrmRutas extends javax.swing.JFrame {
 
             if (origen.isEmpty() || destino.isEmpty() || horaTexto.isEmpty()) {
                 JOptionPane.showMessageDialog(this, "Complete todos los campos.");
+                return;
+            }
+
+            if (origen.equalsIgnoreCase(destino)) {
+                JOptionPane.showMessageDialog(this, "El origen y el destino no pueden ser iguales.");
+                return;
+            }
+
+            if (bus <= 0) {
+                JOptionPane.showMessageDialog(this, "El Bus ID debe ser mayor que cero.");
                 return;
             }
 
@@ -237,6 +247,7 @@ public class FrmRutas extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this, "Error al agregar la ruta: " + ex.getMessage());
         }
     }//GEN-LAST:event_btnAgregarActionPerformed
+
 
     private void btnRegresarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRegresarActionPerformed
         // TODO add your handling code here:
