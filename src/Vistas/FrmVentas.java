@@ -177,6 +177,9 @@ texto.append("---------------\n");
                     break;
                 }
             }
+
+        texto.append("Total de boletos: " + listaDeBoletos.size() + "\n");
+
         } catch (ClassNotFoundException ex) {
             java.util.logging.Logger.getLogger(FrmVentas.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         } catch (InstantiationException ex) {
