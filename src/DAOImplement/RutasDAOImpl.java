@@ -129,3 +129,4 @@ public class RutasDAOImpl extends Conexion implements DAO<Rutas>, ConsultarRutas
         return lista;
     }
 }
+// Revision de ThiagoCalderon: metodos DAO de rutas revisados
