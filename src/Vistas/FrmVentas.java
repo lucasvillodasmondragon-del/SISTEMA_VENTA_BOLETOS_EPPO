@@ -142,6 +142,10 @@ public class FrmVentas extends javax.swing.JFrame {
             List<Boletos> listaDeBoletos = dao.listar(); // ya con objetos completos
             StringBuilder texto = new StringBuilder();
 
+            texto.append("REPORTE DE VENTAS - EPPO\n");
+texto.append("Fecha: " + java.time.LocalDate.now() + "\n");
+texto.append("---------------\n");
+
             for (Boletos boleto : listaDeBoletos) {
                 texto.append(boleto.getResumen());
                 texto.append("---------------\n");
