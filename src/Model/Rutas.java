@@ -87,3 +87,4 @@ public class Rutas {
 
 }
 // Contribucion de ThiagoCalderon: revision del modelo Rutas
+// Revision 2 de ThiagoCalderon: validacion de datos de rutas pendiente
