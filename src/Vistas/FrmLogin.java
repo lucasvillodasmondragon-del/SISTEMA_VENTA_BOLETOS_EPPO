@@ -203,14 +203,14 @@ public class FrmLogin extends javax.swing.JFrame {
              boolean acces = acceso.verificarAcceso(correo.trim(), contraseña.trim());
 
             if (acces) {
-                JOptionPane.showMessageDialog(null, "Bienvenido " + acceso.getUsuarioLogueado().getNombre());               
+                JOptionPane.showMessageDialog(null, "Bienvenido, " + acceso.getUsuarioLogueado().getNombre());               
                 setVisible(false);
                 FrmOpciones opc = new FrmOpciones(acceso);
                 
                 opc.setVisible(true);
                 dispose();
             } else {
-                JOptionPane.showMessageDialog(null, "Credenciales incorrectas");
+                JOptionPane.showMessageDialog(null, "Correo o contraseña incorrectos");
                 txtCorreo.setText("");
                 txtContraseña.setText("");
             }
