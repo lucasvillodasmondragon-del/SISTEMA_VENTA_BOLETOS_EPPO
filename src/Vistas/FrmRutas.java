@@ -205,7 +205,7 @@ public class FrmRutas extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-        private void btnAgregarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAgregarActionPerformed
+           private void btnAgregarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAgregarActionPerformed
         // TODO add your handling code here:
         try {
             String origen = txtOrigen.getText().trim();
@@ -247,6 +247,7 @@ public class FrmRutas extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this, "Error al agregar la ruta: " + ex.getMessage());
         }
     }//GEN-LAST:event_btnAgregarActionPerformed
+
 
 
 
