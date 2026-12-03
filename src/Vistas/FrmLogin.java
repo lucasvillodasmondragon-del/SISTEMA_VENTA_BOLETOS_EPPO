@@ -210,7 +210,7 @@ public class FrmLogin extends javax.swing.JFrame {
                 opc.setVisible(true);
                 dispose();
             } else {
-                JOptionPane.showMessageDialog(null, "Credenciales incorrectas");
+                JOptionPane.showMessageDialog(null, "Correo o contraseña incorrectos");
                 txtCorreo.setText("");
                 txtContraseña.setText("");
             }
