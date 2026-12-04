@@ -205,7 +205,7 @@ public class FrmRutas extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void btnAgregarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAgregarActionPerformed
+           private void btnAgregarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAgregarActionPerformed
         // TODO add your handling code here:
         try {
             String origen = txtOrigen.getText().trim();
@@ -218,12 +218,22 @@ public class FrmRutas extends javax.swing.JFrame {
                 return;
             }
 
+            if (origen.equalsIgnoreCase(destino)) {
+                JOptionPane.showMessageDialog(this, "El origen y el destino no pueden ser iguales.");
+                return;
+            }
+
+            if (bus <= 0) {
+                JOptionPane.showMessageDialog(this, "El Bus ID debe ser mayor que cero.");
+                return;
+            }
+
             DateTimeFormatter formatter = DateTimeFormatter.ofPattern("H:mm");
             LocalTime horaS = LocalTime.parse(horaTexto, formatter);
             Rutas rutas = new Rutas(origen, destino, horaS, bus);
 
             new RutasDAOImpl().insertar(rutas);
-            JOptionPane.showMessageDialog(this, "Ruta agregada correctamente.");
+            JOptionPane.showMessageDialog(this, "Ruta registrada correctamente en el sistema.");
 
             txtOrigen.setText("");
             txtDestino.setText("");
@@ -237,6 +247,9 @@ public class FrmRutas extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this, "Error al agregar la ruta: " + ex.getMessage());
         }
     }//GEN-LAST:event_btnAgregarActionPerformed
+
+
+
 
     private void btnRegresarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRegresarActionPerformed
         // TODO add your handling code here:
