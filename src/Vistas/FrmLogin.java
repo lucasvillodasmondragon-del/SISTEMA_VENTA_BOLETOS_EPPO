@@ -198,12 +198,18 @@ public class FrmLogin extends javax.swing.JFrame {
         char[] contra = txtContraseña.getPassword();
         String contraseña = String.valueOf(contra);
         Acceso acceso = new Acceso();
+
+        if (correo.trim().isEmpty() || contraseña.trim().isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Ingrese correo y contraseña.");
+            return;
+        }
         
         try {
              boolean acces = acceso.verificarAcceso(correo.trim(), contraseña.trim());
 
             if (acces) {
-                JOptionPane.showMessageDialog(null, "Bienvenido, " + acceso.getUsuarioLogueado().getNombre());               
+
+                JOptionPane.showMessageDialog(null, "Bienvenido al sistema" + acceso.getUsuarioLogueado().getNombre());               
                 setVisible(false);
                 FrmOpciones opc = new FrmOpciones(acceso);
                 
